@@ -1612,7 +1612,8 @@
         return { type: 'text', text: l.text.trim(), annotations: [meta] };
       });
       const speech_config = two
-        ? { mode: 'conversational', speakers: sp.map((s) => ({ speaker: s.name.trim(), voice: s.voice.trim() })) }
+        // 2人は { speakers: [{ speaker, voice }] }、1人は [{ voice }]（2026-12 の API は mode を受け付けない。付けると 400）
+        ? { speakers: sp.map((s) => ({ speaker: s.name.trim(), voice: s.voice.trim() })) }
         : [{ voice: sp[0].voice.trim() }];
       return { api: 'interactions', snap, body: { model: modelId(cfg.ttsModel), input: [{ type: 'user_input', content }], response_format: { type: 'audio' }, generation_config: { speech_config } } };
     }

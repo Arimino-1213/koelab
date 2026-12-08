@@ -55,6 +55,7 @@
 ## ファイル
 - `index.html` 画面 / `app.js` 画面の動き / `motion.js` 画面の動き（見出しの出方・数字の数え上げ・枠の後ろの波形。端末の「視差効果を減らす／動きを減らす」設定では動かさない）/ `dsp.js` 音声処理（外部ライブラリなし）/ `video.js` 解説動画の描画と mp4 書き出し（mp4-muxer を jsdelivr から読み込む）
 - `tests/dsp.test.js` 音声処理のテスト（`node tests/dsp.test.js`）
+- `tests/tts_request.test.py` 読み上げで Gemini に送る中身の形のテスト（`python -X utf8 tests/tts_request.test.py`。Playwright を使う。本物の API とキーは使わない）
 - `tests/samples/` 検証用の音声・動画（Windows読み上げ Haruka で作成）
 
 ## 利用条件（ライセンス）
