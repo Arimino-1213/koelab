@@ -1058,7 +1058,7 @@
   function ttsErrorText(msg, cast) {
     if (/rate limit|quota|too many|HTTP 429/i.test(msg)) {
       const lim = (msg.match(/limit:\s*(\d+)\s*requests per (day|minute)/i) || []);
-      return `今の読み上げモデル（${modelId(cfg.ttsModel)}）の無料枠${lim[1] ? `（1${lim[2] === 'day' ? '日' : '分'}${lim[1]}回）` : ''}を使い切りました。⚙設定で別の読み上げモデル（例：gemini-3.8-flash-lite-tts）に切り替えるか、時間をおいてもう一度試してください。`;
+      return `今の読み上げモデル（${modelId(cfg.ttsModel)}）の無料枠${lim[1] ? `（1${lim[2] === 'day' ? '日' : '分'}${lim[1]}回）` : ''}を使い切りました。「設定」で別の読み上げモデル（例：gemini-3.8-flash-lite-tts）に切り替えるか、時間をおいてもう一度試してください。`;
     }
     if (/voice was not found|does not have permission/i.test(msg)) {
       const mine = (cast || []).filter((c) => isMyVoice(c.voice)).map((c) => `「${c.who}」＝${(myVoices().find((v) => v.id === c.voice) || {}).name || c.voice}`).join('、');
@@ -1579,7 +1579,7 @@
     const lines = T.lines.filter((l) => l.text.trim());
     if (!lines.length) throw new Error('セリフが1行もありません');
     if (sp.some((s) => !s.voice.trim())) throw new Error('声の名前が空欄です');
-    if (sp.some((s) => isMyVoice(s.voice)) && !usesInteractions(cfg.ttsModel)) throw new Error('自分の声は Gemini 3.8 の読み上げモデルでだけ使えます（⚙設定で gemini-3.8-flash-tts を選んでください）');
+    if (sp.some((s) => isMyVoice(s.voice)) && !usesInteractions(cfg.ttsModel)) throw new Error('自分の声は Gemini 3.8 の読み上げモデルでだけ使えます（「設定」で gemini-3.8-flash-tts を選んでください）');
     if (two) {
       const names = sp.map((s) => s.name.trim());
       if (names.some((n) => !n) || names[0] === names[1]) throw new Error('2人の名前は、空欄にせず別々の名前にしてください');
