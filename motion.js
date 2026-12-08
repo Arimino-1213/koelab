@@ -112,12 +112,12 @@
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.clearRect(0, 0, w, h);
       // 目盛り（計器の格子）
-      g.strokeStyle = 'rgba(36,51,224,.10)'; g.lineWidth = 1;
+      g.strokeStyle = 'rgba(44,92,166,.10)'; g.lineWidth = 1;
       g.beginPath(); g.moveTo(0, mid + 0.5); g.lineTo(w, mid + 0.5); g.stroke();
       var layers = [[0.13, 1, 2.2], [0.08, 0.62, 1.6], [0.05, 0.38, 3.1]];
       for (var L = 0; L < layers.length; L++) {
         var a = layers[L][0] * (1 + (amp - 1) * 2.2), scale = layers[L][1], sp = layers[L][2];
-        g.strokeStyle = 'rgba(36,51,224,' + Math.min(0.55, a + (amp - 1) * 0.12) + ')';
+        g.strokeStyle = 'rgba(44,92,166,' + Math.min(0.55, a + (amp - 1) * 0.12) + ')';
         g.lineWidth = L === 0 ? 1.6 : 1;
         g.beginPath();
         for (var x = 0; x <= w; x += 3) {

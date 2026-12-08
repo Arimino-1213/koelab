@@ -145,23 +145,23 @@
       g.clearRect(0, 0, this.w, this.h);
       const mid = this.h / 2;
       if (!this.peaks) {
-        g.fillStyle = '#2433E0';
+        g.fillStyle = '#2C5CA6';
         for (let x = 4; x < this.w; x += 10) g.fillRect(x, mid - 2, 4, 4);
         return;
       }
       const n = this.peaks.length, bw = this.w / n;
       const sx = this.sel ? this.sel.a / this.dur * this.w : 0, ex = this.sel ? this.sel.b / this.dur * this.w : this.w;
       const hx = this.head >= 0 ? this.head / this.dur * this.w : -1;
-      if (this.sel) { g.fillStyle = 'rgba(36,51,224,.08)'; g.fillRect(sx, 0, ex - sx, this.h); }
+      if (this.sel) { g.fillStyle = 'rgba(44,92,166,.08)'; g.fillRect(sx, 0, ex - sx, this.h); }
       const rev = this.rev == null ? 1 : this.rev;
       for (let i = 0; i < n; i++) {
         // 描き始めの動き：左から順に、中央の線から上下へ伸びる
         const g0 = rev >= 1 ? 1 : Math.max(0, Math.min(1, rev * 1.6 - (i / n) * 0.6));
-        if (g0 <= 0) { g.fillStyle = '#D3D7F8'; g.fillRect(i * bw + bw * 0.2, mid - 1, Math.max(1, bw * 0.6), 2); continue; }
+        if (g0 <= 0) { g.fillStyle = '#D4DCEA'; g.fillRect(i * bw + bw * 0.2, mid - 1, Math.max(1, bw * 0.6), 2); continue; }
         const e0 = 1 - Math.pow(1 - g0, 3);
         const x = i * bw + bw * 0.2, w = Math.max(1, bw * 0.6), hh = Math.max(3, this.peaks[i] * (this.h - 10) * e0);
         const inside = x + w >= sx && x <= ex;
-        g.fillStyle = !inside ? '#D3D7F8' : (hx > 0 && x > hx) ? '#8E97F0' : '#2433E0';
+        g.fillStyle = !inside ? '#D4DCEA' : (hx > 0 && x > hx) ? '#8EA6CF' : '#2C5CA6';
         if (g.roundRect) { g.beginPath(); g.roundRect(x, mid - hh / 2, w, hh, Math.min(w / 2, 2)); g.fill(); }
         else g.fillRect(x, mid - hh / 2, w, hh);
       }
@@ -564,11 +564,11 @@
     const y = (f) => pad + (1 - Math.log(f / lo) / Math.log(hi / lo)) * (h - pad * 2);
     g.font = '11px "Noto Sans JP", sans-serif'; g.textBaseline = 'middle';
     for (const f of [100, 200, 300, 400]) {
-      g.strokeStyle = '#EDE6D3'; g.beginPath(); g.moveTo(L, y(f)); g.lineTo(w, y(f)); g.stroke();
-      g.fillStyle = '#6E6B60'; g.fillText(`${f}Hz`, 0, y(f));
+      g.strokeStyle = '#E4E3DD'; g.beginPath(); g.moveTo(L, y(f)); g.lineTo(w, y(f)); g.stroke();
+      g.fillStyle = '#5F636B'; g.fillText(`${f}Hz`, 0, y(f));
     }
     const { times, f0 } = a.pitch, dur = a.duration || 1;
-    g.fillStyle = '#2433E0';
+    g.fillStyle = '#2C5CA6';
     for (let i = 0; i < f0.length; i++) {
       if (!(f0[i] > 0)) continue;
       g.fillRect(L + times[i] / dur * (w - L) - 1, y(Math.min(hi, Math.max(lo, f0[i]))) - 1, 2.4, 2.4);
@@ -585,10 +585,10 @@
     const n = a.bands.length, bw = w / n, base = h - 18;
     a.bands.forEach((b, i) => {
       const v = Math.max(0, (b.db + 60) / 60), hh = Math.max(2, v * (base - 6));
-      g.fillStyle = b.f0 < 300 ? '#8E97F0' : b.f0 < 3000 ? '#2433E0' : '#5B67EA';
+      g.fillStyle = b.f0 < 300 ? '#8EA6CF' : b.f0 < 3000 ? '#2C5CA6' : '#5A7DB8';
       if (g.roundRect) { g.beginPath(); g.roundRect(i * bw + bw * 0.15, base - hh, bw * 0.7, hh, 2); g.fill(); } else g.fillRect(i * bw + bw * 0.15, base - hh, bw * 0.7, hh);
     });
-    g.fillStyle = '#6E6B60'; g.font = '11px "Noto Sans JP", sans-serif'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#5F636B'; g.font = '11px "Noto Sans JP", sans-serif'; g.textBaseline = 'alphabetic';
     const top = a.bands[n - 1].f1, lo = a.bands[0].f0;
     for (const [f, t] of [[100, '100'], [1000, '1k'], [4000, '4k']]) {
       if (f > top) continue;
@@ -743,34 +743,34 @@
     const Y = (db) => base - Math.max(0, Math.min(1, (db + 60) / 60)) * (base - top - 4);
     g.font = '11px "Noto Sans JP", sans-serif';
     // 目盛り
-    g.fillStyle = '#6E6B60'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#5F636B'; g.textBaseline = 'alphabetic';
     for (const [f, t] of [[100, '100Hz'], [300, '300'], [1000, '1k'], [3000, '3k'], [10000, '10k']]) {
       if (f > hi) continue;
       const x = X(f);
-      g.strokeStyle = '#EDE6D3'; g.beginPath(); g.moveTo(x + 0.5, top); g.lineTo(x + 0.5, base); g.stroke();
+      g.strokeStyle = '#E4E3DD'; g.beginPath(); g.moveTo(x + 0.5, top); g.lineTo(x + 0.5, base); g.stroke();
       g.fillText(t, Math.min(w - 26, Math.max(0, x - 8)), h - 3);
     }
     // 今の声の成分（灰色）と、設定したあとの目安（青）
     bands.forEach((b, i) => {
       const x0 = X(Math.max(lo, b.f0)), x1 = X(Math.min(hi, b.f1)), bw = Math.max(2, x1 - x0);
-      g.fillStyle = '#E2DDCD'; g.fillRect(x0 + bw * 0.1, Y(b.db), bw * 0.8, base - Y(b.db));
+      g.fillStyle = '#DCDBD5'; g.fillRect(x0 + bw * 0.1, Y(b.db), bw * 0.8, base - Y(b.db));
       const ya = Y(cur.after[i]);
-      g.fillStyle = 'rgba(36,51,224,.85)'; g.fillRect(x0 + bw * 0.32, ya, bw * 0.36, base - ya);
+      g.fillStyle = 'rgba(44,92,166,.85)'; g.fillRect(x0 + bw * 0.32, ya, bw * 0.36, base - ya);
     });
     // フィルターの特性（中央の点線が ±0dB、上下に ±18dB）
     const mid = top + (base - top) * 0.38, span = (base - top) * 0.34;
-    g.setLineDash([3, 4]); g.strokeStyle = 'rgba(29,29,41,.25)'; g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke(); g.setLineDash([]);
-    g.fillStyle = '#6E6B60'; g.textBaseline = 'middle'; g.fillText('±0dB', 2, mid - 8);
-    g.strokeStyle = '#2433E0'; g.lineWidth = 2; g.beginPath();
+    g.setLineDash([3, 4]); g.strokeStyle = 'rgba(42,45,51,.25)'; g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#5F636B'; g.textBaseline = 'middle'; g.fillText('±0dB', 2, mid - 8);
+    g.strokeStyle = '#2C5CA6'; g.lineWidth = 2; g.beginPath();
     cur.resp.forEach((d, i) => { const x = i / (cur.resp.length - 1) * w, y = mid - Math.max(-1.6, Math.min(1.6, d / 18)) * span; if (i) g.lineTo(x, y); else g.moveTo(x, y); });
     g.stroke(); g.lineWidth = 1;
     // 声の高さ：元の倍音（灰）と変えたあと（青）
     if (SH.geo.f0 > 0) {
       for (let k = 0; k < 10; k++) {
         const f = SH.geo.f0 * (k + 1);
-        if (f > lo && f < hi) { g.fillStyle = '#C9C3B0'; g.fillRect(X(f) - 1, 0, 2, 6); }
+        if (f > lo && f < hi) { g.fillStyle = '#BEBDB6'; g.fillRect(X(f) - 1, 0, 2, 6); }
         const fs = cur.h[k];
-        if (fs > lo && fs < hi) { g.fillStyle = '#2433E0'; g.fillRect(X(fs) - 1, 4, 2, 8); }
+        if (fs > lo && fs < hi) { g.fillStyle = '#2C5CA6'; g.fillRect(X(fs) - 1, 4, 2, 8); }
       }
     }
   }
@@ -2027,7 +2027,7 @@
     const users = two ? T.speakers.slice(0, 2) : [T.speakers[0]];
     $('mvList').innerHTML = list.length ? list.map((v, i) => `
       <li data-i="${i}">
-        <strong>🎙 ${esc(v.name)}</strong>
+        <strong>${esc(v.name)}</strong>
         <span class="id">${esc(v.id)}</span>
         <span class="sp">${v.expires ? `${date(v.expires)} まで` : ''}</span>
         ${users.map((s, j) => `<button class="btn ghost small" data-use="${j}">${esc(two ? (s.name || `話者${j + 1}`) : 'ナレーター')}に使う</button>`).join('')}
